@@ -53,9 +53,12 @@ jobs:
           GIT_CONFIG_VALUE_0: 'ssh://git@github.com/'
         run: npm ci --no-audit --no-fund
 
-      - name: Verify JavaScript
+      - name: Verify iOS JavaScript
         shell: bash
-        run: npm test -- --runInBand
+        run: |
+          mkdir -p artifacts/ios
+          npm run ios:check 2>&1 | tee artifacts/ios/ios-check.log
+          npx jest --config scripts/ios/jest-playback.config.cjs --runInBand 2>&1 | tee artifacts/ios/playback-jest.log
 
       - name: Generate the iOS project
         shell: bash
